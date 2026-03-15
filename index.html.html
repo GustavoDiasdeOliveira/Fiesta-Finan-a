@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>🚗 Fiesta Finanças</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    /* ═══════════════ TOKENS ═══════════════ */
+    :root {
+      --bg: #07080f;
+      --surf: #0d0e1a;
+      --card: #121320;
+      --card2: #181928;
+      --b0: #1e1f32;
+      --b1: #272840;
+      --b2: #30314d;
+      --acc: #6366f1;
+      --acc2: #06b6d4;
+      --g: #10b981;
+      --y: #f59e0b;
+      --r: #ef4444;
+      --o: #f97316;
+      --tx: #eaebf8;
+      --mu: #52536e;
+      --mu2: #8384a0;
+      --sw: 256px;
+      --th: 58px;
+      --rr: 13px;
+      --rr2: 9px;
+      --sh: 0 4px 24px rgba(0, 0, 0, .35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--tx);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse 700px 500px at 15% 0%, rgba(99, 102, 241, .055), transparent),
+        radial-gradient(ellipse 500px 400px at 85% 0%, rgba(6, 182, 212, .045), transparent);
+    }
+
+    /* ═══════════════ LAYOUT ═══════════════ */
+    .shell {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      z-index: 45;
+      backdrop-filter: blur(3px);
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* ═══════════════ SIDEBAR ═══════════════ */
+    .sb {
+      width: var(--sw);
+      height: 100vh;
+      background: var(--surf);
+      border-right: 1px solid var(--b0);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 50;
+      transition: transform .26s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* Brand */
+    .sb-brand {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--b0);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .sb-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, .35);
+      animation: fl 3s ease-in-out infinite;
+    }
+
+    @keyframes fl {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-3px)
+      }
+    }
+
+    .sb-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .sb-sub {
+      font-size: 10px;
+      color: var(--mu2);
+      margin-top: 1px;
+    }
+
+    .sb-close-btn {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--mu);
+      cursor: pointer;
+      font-size: 20px;
+      display: none;
+      padding: 2px;
+      border-radius: 6px;
+      transition: color .15s;
+    }
+
+    .sb-close-btn:hover {
+      color: var(--tx);
+    }
+
+    /* Date */
+    .sb-date {
+      margin: 10px 12px 0;
+      padding: 8px 12px;
+      border-radius: var(--rr2);
+      background: rgba(99, 102, 241, .07);
+      border: 1px solid rgba(99, 102, 241, .18);
+      font-size: 11px;
+      color: var(--acc);
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: .3px;
+    }
+
+    /* Nav scroll */
+    .sb-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 8px 4px;
+      scrollbar-width: none;
+    }
+
+    .sb-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sb-sec {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--mu);
+      padding: 14px 8px 5px;
+      font-weight: 700;
+    }
+
+    /* Nav items */
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: var(--rr2);
+      cursor: pointer;
+      transition: all .15s;
+      color: var(--mu2);
+      user-select: none;
+      margin-bottom: 2px;
+      border: 1px solid transparent;
+    }
+
+    .nav:hover {
+      background: var(--card2);
+      color: var(--tx);
+    }
+
+    .nav.on {
+      background: rgba(99, 102, 241, .12);
+      color: var(--acc);
+      border-color: rgba(99, 102, 241, .2);
+    }
+
+    .nav.on .ni {
+      filter: drop-shadow(0 0 5px rgba(99, 102, 241, .5));
+    }
+
+    .ni {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nl {
+      font-size: 12px;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .nbadge {
+      background: rgba(239, 68, 68, .18);
+      color: var(--r);
+      border-radius: 20px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+    }
+
+    .nbadge.ok {
+      background: rgba(16, 185, 129, .15);
+      color: var(--g);
+    }
+
+    /* Footer */
+    .sb-foot {
+      padding: 12px;
+      border-top: 1px solid var(--b0);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .save-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--rr2);
+      background: var(--card2);
+      border: 1px solid var(--b0);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mu2);
+    }
+
+    .sdot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--g);
+      box-shadow: 0 0 5px var(--g);
+      animation: blink 2.5s infinite;
+      flex-shrink: 0;
+    }
+
+    .sdot.dirty {
+      background: var(--y);
+      box-shadow: 0 0 5px var(--y);
+      animation: none;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    .sbtn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--rr2);
+      border: 1px solid transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s;
+      width: 100%;
+      text-align: left;
+    }
+
+    .sbtn-s {
+      background: rgba(16, 185, 129, .08);
+      color: var(--g);
+      border-color: rgba(16, 185, 129, .2);
+    }
+
+    .sbtn-s:hover {
+      background: rgba(16, 185, 129, .16);
+      transform: translateX(2px);
+    }
+
+    .sbtn-l {
+      background: rgba(99, 102, 241, .08);
+      color: var(--acc);
+      border-color: rgba(99, 102, 241, .2);
+    }
+
+    .sbtn-l:hover {
+      background: rgba(99, 102, 241, .16);
+      transform: translateX(2px);
+    }
+
+    .sbtn-r {
+      background: rgba(239, 68, 68, .07);
+      color: var(--r);
+      border-color: rgba(239, 68, 68, .15);
+    }
+
+    .sbtn-r:hover {
+      background: rgba(239, 68, 68, .15);
+      transform: translateX(2px);
+    }
+
+    /* ═══════════════ MAIN ═══════════════ */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: var(--th);
+      background: var(--surf);
+      border-bottom: 1px solid var(--b0);
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .ham {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--mu2);
+      cursor: pointer;
+      font-size: 20px;
+      border-radius: 6px;
+      padding: 4px;
+      transition: color .15s;
+    }
+
+    .ham:hover {
+      color: var(--tx);
+    }
+
+    .top-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .top-r {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Chips */
+    .chip {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-b {
+      background: rgba(99, 102, 241, .12);
+      border: 1px solid rgba(99, 102, 241, .22);
+      color: var(--acc);
+    }
+
+    .chip-g {
+      background: rgba(16, 185, 129, .1);
+      border: 1px solid rgba(16, 185, 129, .2);
+      color: var(--g);
+    }
+
+    .chip-y {
+      background: rgba(245, 158, 11, .1);
+      border: 1px solid rgba(245, 158, 11, .2);
+      color: var(--y);
+    }
+
+    .chip-r {
+      background: rgba(239, 68, 68, .1);
+      border: 1px solid rgba(239, 68, 68, .2);
+      color: var(--r);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--rr2);
+      border: 1px solid var(--b0);
+      background: var(--card2);
+      color: var(--tx);
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all .15s;
+    }
+
+    .btn:hover {
+      background: var(--b1);
+      border-color: var(--b1);
+    }
+
+    .btn.pri {
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, .3);
+    }
+
+    .btn.pri:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(99, 102, 241, .4);
+    }
+
+    .btn.dan {
+      background: rgba(239, 68, 68, .09);
+      color: var(--r);
+      border-color: rgba(239, 68, 68, .2);
+    }
+
+    .btn.dan:hover {
+      background: rgba(239, 68, 68, .18);
+    }
+
+    .btn.full {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ═══════════════ CONTENT ═══════════════ */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 22px 96px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--b1) transparent;
+    }
+
+    .content::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: var(--b1);
+      border-radius: 2px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.on {
+      display: block;
+      animation: fin .2s ease;
+    }
+
+    @keyframes fin {
+      from {
+        opacity: 0;
+        transform: translateY(5px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* ═══════════════ GRIDS ═══════════════ */
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .g3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .g4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    /* ═══════════════ CARD ═══════════════ */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .15s, transform .15s;
+      box-shadow: var(--sh);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .022), transparent 55%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      border-color: var(--b1);
+    }
+
+    .c-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .clb {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--mu);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .vbig {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .vap {
+      font-size: 11px;
+      color: var(--mu2);
+      margin-top: 2px;
+    }
+
+    .vsub {
+      font-size: 11px;
+      color: var(--mu);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    .cg {
+      color: var(--g);
+    }
+
+    .cy {
+      color: var(--y);
+    }
+
+    .cr {
+      color: var(--r);
+    }
+
+    .cb {
+      color: var(--acc2);
+    }
+
+    .ca {
+      color: var(--acc);
+    }
+
+    .co {
+      color: var(--o);
+    }
+
+    /* STAT CARD */
+    .sc {
+      background: var(--card);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .15s;
+      box-shadow: var(--sh);
+    }
+
+    .sc:hover {
+      border-color: var(--b1);
+    }
+
+    .sc-glow {
+      position: absolute;
+      top: -22px;
+      right: -22px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      opacity: .11;
+      filter: blur(16px);
+    }
+
+    .sc-ico {
+      font-size: 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sc-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .sc-ap {
+      font-size: 10px;
+      color: var(--mu2);
+      margin-top: 2px;
+    }
+
+    .sc-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--mu);
+      margin-top: 9px;
+      font-weight: 700;
+    }
+
+    /* ═══════════════ SEC TITLE ═══════════════ */
+    .st {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--mu);
+      margin: 22px 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .st::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--b0);
+    }
+
+    .st:first-child {
+      margin-top: 0;
+    }
+
+    /* ═══════════════ PROGRESS ═══════════════ */
+    .pw {
+      margin-top: 10px;
+    }
+
+    .pl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--mu);
+      margin-bottom: 4px;
+    }
+
+    .pt {
+      height: 5px;
+      background: var(--b0);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .pf {
+      height: 100%;
+      border-radius: 3px;
+      transition: width .75s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* ═══════════════ BADGE ═══════════════ */
+    .badge {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bg {
+      background: rgba(16, 185, 129, .12);
+      color: var(--g);
+    }
+
+    .by {
+      background: rgba(245, 158, 11, .12);
+      color: var(--y);
+    }
+
+    .br {
+      background: rgba(239, 68, 68, .12);
+      color: var(--r);
+    }
+
+    .bb {
+      background: rgba(99, 102, 241, .12);
+      color: var(--acc);
+    }
+
+    .bt {
+      background: rgba(6, 182, 212, .12);
+      color: var(--acc2);
+    }
+
+    /* tx badge compat */
+    .badge.income {
+      background: rgba(16, 185, 129, .12);
+      color: var(--g);
+    }
+
+    .badge.expense {
+      background: rgba(239, 68, 68, .12);
+      color: var(--r);
+    }
+
+    /* ═══════════════ ALERT ═══════════════ */
+    .alert {
+      border-radius: var(--rr2);
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 13px;
+      border: 1px solid;
+      line-height: 1.55;
+    }
+
+    .al-g {
+      background: rgba(16, 185, 129, .05);
+      border-color: rgba(16, 185, 129, .22);
+      color: var(--g);
+    }
+
+    .al-y {
+      background: rgba(245, 158, 11, .05);
+      border-color: rgba(245, 158, 11, .22);
+      color: var(--y);
+    }
+
+    .al-b {
+      background: rgba(99, 102, 241, .05);
+      border-color: rgba(99, 102, 241, .22);
+      color: var(--acc);
+    }
+
+    .al-r {
+      background: rgba(239, 68, 68, .05);
+      border-color: rgba(239, 68, 68, .22);
+      color: var(--r);
+    }
+
+    /* ═══════════════ CHECKLIST ═══════════════ */
+    .clist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .citem {
+      background: var(--card);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr2);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all .15s;
+      user-select: none;
+    }
+
+    .citem:hover {
+      border-color: var(--b1);
+    }
+
+    .citem.done {
+      opacity: .5;
+      border-color: rgba(16, 185, 129, .22);
+      background: rgba(16, 185, 129, .03);
+    }
+
+    .cbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 2px solid var(--b1);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: all .15s;
+    }
+
+    .citem.done .cbox {
+      background: var(--g);
+      border-color: var(--g);
+    }
+
+    .ctxt {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cname {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .citem.done .cname {
+      text-decoration: line-through;
+      color: var(--mu);
+    }
+
+    .cdue {
+      font-size: 11px;
+      color: var(--mu);
+      margin-top: 1px;
+    }
+
+    .cval {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════ SWIPE ROWS ═══════════════ */
+    .swipe-row {
+      margin: 0 -22px;
+      padding: 0 22px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+    }
+
+    .swipe-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .swipe-inner {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      padding-right: 22px;
+    }
+
+    .swipe-inner>* {
+      flex-shrink: 0;
+    }
+
+    .sw-stat>.swipe-inner>.sc {
+      width: 165px;
+    }
+
+    .sw-pend>.swipe-inner>.pend-c {
+      width: 172px;
+    }
+
+    .sw-dicas>.swipe-inner>.card {
+      width: 240px;
+      min-height: 110px;
+    }
+
+    .sw-ipva>.swipe-inner>.ibox {
+      width: 138px;
+    }
+
+    .swipe-dots {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .swipe-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--b1);
+      transition: all .2s;
+      display: block;
+    }
+
+    .swipe-dots span.on {
+      background: var(--acc);
+      width: 14px;
+      border-radius: 3px;
+    }
+
+    @media(min-width:769px) {
+      .swipe-row {
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        margin-bottom: 14px;
+      }
+
+      .swipe-inner {
+        display: grid;
+        width: auto;
+        padding-right: 0;
+      }
+
+      .sw-stat>.swipe-inner {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .sw-pend>.swipe-inner {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .sw-dicas>.swipe-inner {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .sw-ipva>.swipe-inner {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .swipe-inner>* {
+        width: auto !important;
+      }
+
+      .swipe-dots {
+        display: none;
+      }
+    }
+
+    /* PEND CARD */
+    .pend-c {
+      background: var(--card);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+    }
+
+    .pend-c.done {
+      border-color: rgba(16, 185, 129, .25);
+      background: rgba(16, 185, 129, .04);
+      opacity: .55;
+    }
+
+    .pc-ico {
+      font-size: 22px;
+    }
+
+    .pc-lbl {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pc-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pc-ap {
+      font-size: 9px;
+      color: var(--mu);
+    }
+
+    .pc-st {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* IPVA IBOX */
+    .ibox {
+      background: var(--card2);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr);
+      padding: 14px 6px 12px;
+      text-align: center;
+      transition: all .16s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ibox:not(.lk) {
+      cursor: pointer;
+    }
+
+    .ibox:not(.lk):hover {
+      border-color: rgba(99, 102, 241, .45);
+      background: rgba(99, 102, 241, .07);
+      transform: translateY(-2px);
+    }
+
+    .ibox.paid {
+      background: rgba(16, 185, 129, .07);
+      border-color: rgba(16, 185, 129, .3);
+    }
+
+    .ibox.paid::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      background: var(--g);
+      border-radius: 50%;
+      filter: blur(14px);
+      opacity: .2;
+    }
+
+    .ibox.lk {
+      opacity: .6;
+    }
+
+    .ib-n {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--mu);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .ib-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .ibox.paid .ib-v {
+      color: var(--g);
+    }
+
+    .ibox:not(.lk):not(.paid) .ib-v {
+      color: var(--y);
+    }
+
+    .ib-a {
+      font-size: 9px;
+      color: var(--mu);
+      margin-bottom: 5px;
+    }
+
+    .ib-s {
+      font-size: 11px;
+    }
+
+    /* ═══════════════ INPUTS / FORM ═══════════════ */
+    .inp,
+    .field-inp {
+      background: var(--card2);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr2);
+      padding: 10px 13px;
+      color: var(--tx);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .15s;
+      width: 100%;
+    }
+
+    .inp:focus,
+    .field-inp:focus {
+      border-color: var(--acc);
+    }
+
+    .inp::placeholder,
+    .field-inp::placeholder {
+      color: var(--mu);
+    }
+
+    select.inp {
+      cursor: pointer;
+    }
+
+    .boxed {
+      background: var(--card);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr);
+      padding: 18px;
+      margin: 10px 0;
+      box-shadow: var(--sh);
+    }
+
+    .field {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--mu2);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field-row .field {
+      margin-bottom: 0;
+    }
+
+    /* ═══════════════ RESUMO TABLE ═══════════════ */
+    .rtable {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rtrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--b0);
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .rtrow:last-child {
+      border-bottom: none;
+      padding-top: 13px;
+    }
+
+    .rtrow-lab {
+      flex: 1;
+      color: var(--tx);
+    }
+
+    .rtrow-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .rttot {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    /* ═══════════════ TX TABLE ═══════════════ */
+    .tx-table {
+      margin-top: 10px;
+    }
+
+    .tx-head,
+    .tx-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.2fr 1.2fr auto;
+      gap: 12px;
+      padding: 11px 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .tx-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--mu);
+    }
+
+    .tx-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tx-row {
+      background: var(--card);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr2);
+      box-shadow: var(--sh);
+      animation: fin .2s ease;
+      transition: border-color .15s;
+    }
+
+    .tx-row:hover {
+      border-color: var(--b1);
+    }
+
+    .tx-row .desc {
+      font-weight: 600;
+    }
+
+    .tx-row .val-income {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--g);
+    }
+
+    .tx-row .val-expense {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--r);
+    }
+
+    .tx-row .acts {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .icbtn {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      border: 1px solid var(--b0);
+      background: var(--card2);
+      color: var(--mu2);
+      cursor: pointer;
+      transition: all .15s;
+      font-size: 14px;
+    }
+
+    .icbtn:hover {
+      background: var(--b1);
+      color: var(--tx);
+    }
+
+    .icbtn.del:hover {
+      background: rgba(239, 68, 68, .15);
+      color: var(--r);
+      border-color: rgba(239, 68, 68, .25);
+    }
+
+    .tx-empty {
+      text-align: center;
+      padding: 32px;
+      color: var(--mu);
+      font-size: 13px;
+    }
+
+    /* ═══════════════ HIST ROW ═══════════════ */
+    .hist-row {
+      background: var(--card2);
+      border: 1px solid var(--b0);
+      border-radius: var(--rr2);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 8px;
+      transition: border-color .15s;
+    }
+
+    .hist-row:hover {
+      border-color: var(--b1);
+    }
+
+    /* ═══════════════ TIMELINE ═══════════════ */
+    .tl {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tli {
+      display: flex;
+      gap: 13px;
+      padding-bottom: 18px;
+      position: relative;
+    }
+
+    .tli::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: var(--b0);
+    }
+
+    .tli:last-child::before {
+      display: none;
+    }
+
+    .tl-dot {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border: 2px solid var(--b0);
+      background: var(--card2);
+      z-index: 1;
+    }
+
+    .tl-c {
+      flex: 1;
+      padding-top: 5px;
+    }
+
+    .tl-t {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tl-d {
+      font-size: 11px;
+      color: var(--mu2);
+      margin-top: 3px;
+      line-height: 1.55;
+    }
+
+    /* ═══════════════ MODAL ═══════════════ */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .72);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal.hidden {
+      display: none;
+    }
+
+    .modal-box {
+      background: var(--surf);
+      border: 1px solid var(--b0);
+      border-radius: 16px;
+      padding: 26px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+      position: relative;
+      animation: scl .22s ease;
+    }
+
+    @keyframes scl {
+      from {
+        transform: scale(.95);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--b0);
+      background: var(--card2);
+      color: var(--tx);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      transition: all .15s;
+    }
+
+    .modal-close:hover {
+      background: var(--b1);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 12px;
+      color: var(--mu2);
+      margin-bottom: 20px;
+    }
+
+    /* ═══════════════ TOAST ═══════════════ */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-70px);
+      background: var(--card);
+      border: 1px solid var(--b0);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13px;
+      color: var(--tx);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .28s cubic-bezier(.34, 1.56, .64, 1);
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .5);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tg {
+      border-color: rgba(16, 185, 129, .4);
+      color: var(--g);
+    }
+
+    .ty {
+      border-color: rgba(245, 158, 11, .4);
+      color: var(--y);
+    }
+
+    .tr {
+      border-color: rgba(239, 68, 68, .4);
+      color: var(--r);
+    }
+
+    /* ═══════════════ MOBILE BOT NAV ═══════════════ */
+    .mob-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surf);
+      border-top: 1px solid var(--b0);
+      z-index: 60;
+      padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+    }
+
+    .mob-nav-inner {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .mob-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+      flex: 1;
+      color: var(--mu);
+      border: none;
+      background: none;
+    }
+
+    .mob-btn.on {
+      color: var(--acc);
+    }
+
+    .mob-btn .mi {
+      font-size: 19px;
+    }
+
+    .mob-btn .ml {
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    /* ═══════════════ MISC ═══════════════ */
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--acc);
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    .tip {
+      font-size: 11px;
+      color: var(--mu2);
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    .row {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: flex-end;
+    }
+
+    .panel-hdr {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .panel-hdr h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--mu);
+      font-weight: 700;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filters .inp {
+      min-width: 130px;
+      flex: 1;
+    }
+
+    .tx-sum {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* ═══════════════ DETALHE CONTAS ═══════════════ */
+    .dc-header {
+      padding: 9px 18px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--mu);
+      background: rgba(255, 255, 255, .02);
+      border-bottom: 1px solid var(--b0);
+    }
+
+    .dc-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--b0);
+      font-size: 13px;
+      transition: background .15s;
+    }
+
+    .dc-row:last-child {
+      border-bottom: none;
+    }
+
+    .dc-row:hover {
+      background: rgba(255, 255, 255, .018);
+    }
+
+    .dc-row.pago {
+      opacity: .55;
+    }
+
+    .dc-ico {
+      font-size: 17px;
+      flex-shrink: 0;
+      width: 24px;
+      text-align: center;
+    }
+
+    .dc-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dc-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .dc-sub {
+      font-size: 11px;
+      color: var(--mu2);
+      margin-top: 1px;
+    }
+
+    .dc-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .dc-badge {
+      flex-shrink: 0;
+      margin-left: 6px;
+    }
+
+    /* ═══════════════ RESPONSIVE ═══════════════ */
+    @media(max-width:768px) {
+      #topTitle {
+        display: none;
+      }
+      .sb {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        z-index: 50;
+        box-shadow: 5px 0 28px rgba(0, 0, 0, .55);
+      }
+
+      .sb.open {
+        transform: translateX(0);
+      }
+
+      .sb-close-btn {
+        display: block;
+      }
+
+      .ham {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mob-nav {
+        display: block;
+      }
+
+      .content {
+        padding: 18px 15px 95px;
+      }
+
+      .g3 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .g4 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tx-head,
+      .tx-row {
+        grid-template-columns: 2fr 1fr 1.1fr;
+      }
+
+      .tx-head span:nth-child(2),
+      .tx-row .cat-col {
+        display: none;
+      }
+
+      .top-r .chip:not(:first-child) {
+        display: none;
+      }
+    }
+
+    @media(max-width:480px) {
+      .g2 {
+        grid-template-columns: 1fr;
+      }
+
+      .g3,
+      .g4 {
+        grid-template-columns: 1fr;
+      }
+
+      .content {
+        padding: 14px 13px 95px;
+      }
+
+      .swipe-row {
+        margin: 0 -13px;
+        padding: 0 13px;
+      }
+
+      .swipe-inner {
+        padding-right: 13px;
+      }
+
+      .rtrow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .tx-head,
+      .tx-row {
+        grid-template-columns: 2fr 1fr;
+      }
+
+      .tx-head span:nth-child(3),
+      .tx-row .date-col {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <div class="shell">
+    <div class="overlay" id="overlay" onclick="closeSb()"></div>
+
+    <!-- ══════════ SIDEBAR ══════════ -->
+    <aside class="sb" id="sidebar">
+      <div class="sb-brand">
+        <div class="sb-ico">🚗</div> 
+        <div>
+          <div class="sb-name">Fiesta Finanças</div>
+          <div class="sb-sub">Gustavo TI · 1.0 Flex 2011</div>
+        </div>
+        <button class="sb-close-btn" onclick="closeSb()"><i class='bx bx-x'></i></button>
+      </div>
+      <div class="sb-date" id="sbDate">—</div>
+
+      <div class="sb-scroll">
+        <div class="sb-sec">Painel</div>
+        <div class="nav on" data-p="dash" onclick="goTo('dash',this)"><span class="ni"><i
+              class='bx bx-grid-alt'></i></span><span class="nl">Dashboard</span></div>
+        <div class="nav" data-p="tx" onclick="goTo('tx',this)"><span class="ni"><i
+              class='bx bx-transfer-alt'></i></span><span class="nl">Transações</span></div>
+
+        <div class="sb-sec">Carro</div>
+        <div class="nav" data-p="este" onclick="goTo('este',this)"><span class="ni"><i
+              class='bx bx-wallet-alt'></i></span><span class="nl">Este Mês</span><span class="nbadge"
+            id="nbEste">!</span></div>
+        <div class="nav" data-p="mensal" onclick="goTo('mensal',this)"><span class="ni"><i
+              class='bx bx-calendar-check'></i></span><span class="nl">Mensal</span></div>
+        <div class="nav" data-p="divida" onclick="goTo('divida',this)"><span class="ni"><i
+              class='bx bx-coin-stack'></i></span><span class="nl">Dívida Pai</span></div>
+
+        <div class="sb-sec">Mais</div>
+        <div class="nav" data-p="plan" onclick="goTo('plan',this)"><span class="ni"><i
+              class='bx bx-target-lock'></i></span><span class="nl">Planejamento</span></div>
+      </div>
+
+      <div class="sb-foot">
+        <div class="save-row">
+          <div class="sdot" id="saveDot"></div><span id="saveTxt">Salvo</span>
+        </div>
+        <button class="sbtn sbtn-s" onclick="exportarJSON()"><i class='bx bx-save'></i> Salvar arquivo</button>
+        <label class="sbtn sbtn-l" style="cursor:pointer"><i class='bx bx-folder-open'></i> Carregar arquivo<input
+            type="file" id="fileInput" accept=".json" style="display:none" onchange="importarJSON(event)"></label>
+        <button class="sbtn sbtn-r" onclick="resetTudo()"><i class='bx bx-trash'></i> Zerar tudo</button>
+      </div>
+    </aside>
+
+    <!-- ══════════ MAIN ══════════ -->
+    <div class="main">
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <button class="ham" onclick="toggleSb()"><i class='bx bx-menu'></i></button>
+        <span class="top-title" id="topTitle">Dashboard</span>
+        <div class="top-r">
+          <span class="chip chip-b">Fipe R$ 23.881</span>
+          <span class="chip chip-g" id="topSaldo" style="display:none">—</span>
+          <button class="btn pri" onclick="openModal()" style="padding:7px 13px;font-size:12px;"><i
+              class='bx bx-plus'></i></button>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+
+        <!-- ══════════════════ DASHBOARD ══════════════════ -->
+        <div id="tab-dash" class="panel on">
+
+          <!-- ══ SALDO REAL NA CONTA ══ -->
+          <div class="card" id="saldoHeroCard"
+            style="border-color:rgba(99,102,241,.25);margin-bottom:14px;background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(6,182,212,.05));">
+            <div
+              style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:13px 13px 0 0;">
+            </div>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div class="clb" style="color:var(--mu2);">💰 Saldo real na conta (o que sobrou)</div>
+                <div class="vbig" id="saldoContaVal" style="font-size:36px;margin-top:4px;">R$ 0,00</div>
+                <div class="vap" id="saldoContaAp" style="font-size:12px;margin-top:3px;"></div>
+                <div id="saldoContaMsg" style="font-size:12px;margin-top:6px;font-weight:600;"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;min-width:160px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <span style="font-size:11px;color:var(--mu2);">✅ Entrou</span>
+                  <span class="vbig cg" id="saldoTotEntrou" style="font-size:15px;">R$ 0,00</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <span style="font-size:11px;color:var(--mu2);">❌ Saiu (pago)</span>
+                  <span class="vbig cr" id="saldoTotSaiu" style="font-size:15px;">R$ 0,00</span>
+                </div>
+                <div
+                  style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;border-top:1px solid var(--b0);">
+                  <span style="font-size:11px;color:var(--mu2);">⏳ A pagar ainda</span>
+                  <span class="vbig cy" id="saldoTotPendente" style="font-size:15px;">R$ 0,00</span>
+                </div>
+              </div>
+            </div>
+            <div class="pw" style="margin-top:12px;">
+              <div class="pl"><span>Comprometido da renda</span><span id="saldoPctComp">0%</span></div>
+              <div class="pt">
+                <div class="pf" id="saldoBarComp"
+                  style="background:linear-gradient(90deg,var(--acc),var(--r));width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══ 4 STAT CARDS ══ -->
+          <div class="swipe-row sw-stat" style="margin-bottom:14px;">
+            <div class="swipe-inner" id="statInner">
+              <div class="sc">
+                <div class="sc-glow" style="background:var(--g)"></div>
+                <div class="sc-ico">💼</div>
+                <div class="sc-val cg">R$ 1.230,00</div>
+                <div class="sc-ap">Salário R$1.000 + VT R$230</div>
+                <div class="sc-lbl">Renda Mensal</div>
+              </div>
+              <div class="sc">
+                <div class="sc-glow" style="background:var(--r)"></div>
+                <div class="sc-ico">🏠</div>
+                <div class="sc-val cr">R$ 150,00</div>
+                <div class="sc-ap">Vence dia 10</div>
+                <div class="sc-lbl">Garagem/mês</div>
+              </div>
+              <div class="sc">
+                <div class="sc-glow" style="background:var(--y)"></div>
+                <div class="sc-ico">💛</div>
+                <div class="sc-val cy" id="sc-divida">R$ 4.000,00</div>
+                <div class="sc-ap" id="sc-dividaAp">(≈ R$ 4.000)</div>
+                <div class="sc-lbl">Dívida c/ Pai</div>
+              </div>
+              <div class="sc">
+                <div class="sc-glow" id="sc-saldoGlow" style="background:var(--g)"></div>
+                <div class="sc-ico">📊</div>
+                <div class="sc-val" id="sc-saldo">—</div>
+                <div class="sc-ap" id="sc-saldoAp">após quitar tudo</div>
+                <div class="sc-lbl">Saldo Este Mês</div>
+              </div>
+            </div>
+            <div class="swipe-dots" id="statDots"></div>
+          </div>
+
+          <!-- ══ DETALHAMENTO DO QUE FOI PAGO / A PAGAR ══ -->
+          <div class="st">📋 Detalhamento — o que foi pago e o que falta</div>
+          <div id="detalheContas" class="card" style="padding:0;overflow:hidden;"></div>
+
+          <!-- ══ TRANSAÇÕES + IPVA ══ -->
+          <div class="g2" style="margin-top:14px;margin-bottom:14px;">
+            <div class="card">
+              <div class="clb">💸 Transações registradas</div>
+              <div style="display:flex;gap:18px;margin-top:6px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:10px;color:var(--mu);margin-bottom:2px;">ENTRADAS</div>
+                  <div class="vbig cg" id="dash-inc" style="font-size:18px;">R$ 0,00</div>
+                </div>
+                <div>
+                  <div style="font-size:10px;color:var(--mu);margin-bottom:2px;">SAÍDAS</div>
+                  <div class="vbig cr" id="dash-exp" style="font-size:18px;">R$ 0,00</div>
+                </div>
+              </div>
+              <div class="pw" style="margin-top:8px;">
+                <div class="pl"><span>Saldo transações</span><span id="dash-bal-txt" style="font-weight:700;">R$
+                    0,00</span></div>
+                <div class="pt">
+                  <div class="pf" id="dash-bal-bar"
+                    style="background:linear-gradient(90deg,var(--acc),var(--acc2));width:0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="clb">⚡ IPVA 2026 — R$ 995,24</div>
+              <div
+                style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:4px;">
+                <div id="ipvaDescDash" style="font-size:12px;color:var(--mu2);"></div>
+                <div id="ipvaBadgeDash" class="badge by">—</div>
+              </div>
+              <div class="pw">
+                <div class="pl"><span>Parcelas pagas</span><span id="ipvaProgDash">—</span></div>
+                <div class="pt">
+                  <div class="pf" id="ipvaBarDash"
+                    style="background:linear-gradient(90deg,var(--acc),var(--acc2));width:0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pendências swipe -->
+          <div class="st">✅ Status dos pagamentos deste mês</div>
+          <div class="swipe-row sw-pend">
+            <div class="swipe-inner" id="pendInner"></div>
+            <div class="swipe-dots" id="pendDots"></div>
+          </div>
+          <div id="dashCheck" style="display:none;"></div>
+
+          <!-- Saldo próximos meses -->
+          <div class="g2">
+            <div class="card">
+              <div class="clb">📅 Próximos meses (sem impostos)</div>
+              <div class="vbig" id="dashSaldoMens" style="font-size:20px;margin-top:6px;">—</div>
+              <div class="vap" id="dashSaldoMensAp">—</div>
+              <div class="pw">
+                <div class="pl"><span>Despesas vs renda</span><span id="dashPctMens">—</span></div>
+                <div class="pt">
+                  <div class="pf" id="dashBarMens" style="background:var(--acc);width:0%"></div>
+                </div>
+              </div>
+              <div class="vsub">Garagem + Gasolina + Mecânica + Pai</div>
+            </div>
+            <div class="card">
+              <div class="clb">💛 Dívida com o Pai</div>
+              <div class="vbig cy" style="font-size:20px;margin-top:6px;" id="dvDisplayDash">R$ 4.000,00</div>
+              <div class="pw">
+                <div class="pl"><span>Quitado</span><span id="dvPctDash">0%</span></div>
+                <div class="pt">
+                  <div class="pf" id="dvBarDash" style="background:linear-gradient(90deg,var(--y),var(--o));width:0%">
+                  </div>
+                </div>
+              </div>
+              <div class="vsub" id="dvPrevDash"></div>
+            </div>
+          </div>
+
+          <div class="alert al-y" id="dashAviso" style="margin-top:14px;">—</div>
+        </div>
+
+        <!-- ══════════════════ TRANSAÇÕES ══════════════════ -->
+        <div id="tab-tx" class="panel">
+          <div class="panel-hdr">
+            <div>
+              <p class="eyebrow">Finanças pessoais</p>
+              <h3>Transações</h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select class="inp" id="txFilter" onchange="renderTx()" style="width:130px;">
+                <option value="all">Todas</option>
+                <option value="income">Entradas</option>
+                <option value="expense">Saídas</option>
+              </select>
+              <input class="inp" type="search" id="txSearch" placeholder="Buscar..." oninput="renderTx()"
+                style="width:160px;">
+            </div>
+          </div>
+
+          <!-- Mini summary -->
+          <div class="tx-sum">
+            <span class="chip chip-g"><i class='bx bx-trending-up'></i> Entradas: <strong id="txTotInc">R$
+                0,00</strong></span>
+            <span class="chip chip-r"><i class='bx bx-trending-down'></i> Saídas: <strong id="txTotExp">R$
+                0,00</strong></span>
+            <span class="chip chip-b" id="txTotBalChip">Saldo: <strong id="txTotBal">R$ 0,00</strong></span>
+          </div>
+
+          <!-- Table -->
+          <div class="tx-table">
+            <div class="tx-head">
+              <span>Descrição</span>
+              <span class="cat-col">Categoria</span>
+              <span class="date-col">Data</span>
+              <span>Valor</span>
+              <span></span>
+            </div>
+            <div class="tx-body" id="txBody">
+              <div class="tx-empty">Nenhuma transação. Clique em <strong>Nova transação</strong> para começar.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ ESTE MÊS ══════════════════ -->
+        <div id="tab-este" class="panel">
+          <div class="alert al-y">⚡ <strong>Este mês:</strong> Quitar 2 parcelas IPVA + Licenciamento + Transferência +
+            Garagem de uma vez. Depois fica leve!</div>
+
+          <div class="st">💸 Total a Quitar</div>
+          <div class="card" style="border-color:rgba(239,68,68,.25);margin-bottom:14px;">
+            <div class="clb">Soma de tudo que precisa pagar agora</div>
+            <div class="vbig cr" style="font-size:30px;" id="esteTot">—</div>
+            <div class="vap" id="esteTotAp">—</div>
+            <div class="pw" style="margin-top:12px;">
+              <div class="pl"><span>% da renda (R$ 1.230,00)</span><span id="estePctTxt">—</span></div>
+              <div class="pt">
+                <div class="pf" id="estePctBar" style="background:var(--r);width:0%"></div>
+              </div>
+            </div>
+            <div style="font-size:13px;font-weight:600;margin-top:8px;" id="esteSobra"></div>
+          </div>
+
+          <div class="st">📋 IPVA 2026 — 2 parcelas restantes</div>
+          <div class="card" style="margin-bottom:12px;">
+            <div class="clb">Toque nas parcelas pendentes para marcar como paga</div>
+            <div class="swipe-row sw-ipva" style="margin-top:10px;">
+              <div class="swipe-inner" id="ipvaInner"></div>
+              <div class="swipe-dots" id="ipvaDots"></div>
+            </div>
+            <div id="ipvaGrid" style="display:none;"></div>
+            <div
+              style="display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--b0);">
+              <div>
+                <div class="clb">Já pago (3 parc.)</div>
+                <div class="vbig cg" style="font-size:16px;">R$ 597,15</div>
+                <div class="vap">(≈ R$ 597)</div>
+              </div>
+              <div>
+                <div class="clb">Restante (2 parc.)</div>
+                <div class="vbig cy" style="font-size:16px;" id="ipvaRestVal">R$ 398,10</div>
+                <div class="vap" id="ipvaRestAp">(≈ R$ 398)</div>
+              </div>
+              <div>
+                <div class="clb">Total IPVA/ano</div>
+                <div class="vbig" style="font-size:16px;">R$ 995,24</div>
+                <div class="vap">(≈ R$ 995)</div>
+              </div>
+            </div>
+            <div class="tip">💡 R$ 995,24 ÷ 5 = <strong>R$ 199,05</strong> (≈ R$ 200) por parcela</div>
+          </div>
+
+          <div class="g2" style="margin-bottom:12px;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div class="clb">📄 Licenciamento</div>
+                    <div class="vbig cy" style="font-size:18px;">R$ 174,08</div>
+                    <div class="vap">(≈ R$ 174)</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div id="licBadge" class="badge by">⏳</div><label
+                      style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;margin-top:8px;"><input
+                        type="checkbox" id="chkLic" onchange="toggle('lic')"
+                        style="accent-color:var(--g);width:15px;height:15px;"> Pago</label>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div class="clb">🔄 Transferência</div>
+                    <div class="vbig cy" style="font-size:18px;">R$ 295,83</div>
+                    <div class="vap">(≈ R$ 296)</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div id="transfBadge" class="badge by">⏳</div><label
+                      style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;margin-top:8px;"><input
+                        type="checkbox" id="chkTransf" onchange="toggle('transf')"
+                        style="accent-color:var(--g);width:15px;height:15px;"> Pago</label>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <div class="clb">🏠 Garagem (dia 10)</div>
+                    <div class="vbig cr" style="font-size:18px;">R$ 150,00</div>
+                    <div class="vap">(≈ R$ 150)</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div id="garaBadge" class="badge by">⏳</div><label
+                      style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;margin-top:8px;"><input
+                        type="checkbox" id="chkGara" onchange="toggle('gara')"
+                        style="accent-color:var(--g);width:15px;height:15px;"> Pago</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="border-color:rgba(99,102,241,.2);">
+              <div class="clb">📊 Resumo este mês</div>
+              <div class="rtable" id="resumoEsteMes" style="margin-top:8px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ MENSAL ══════════════════ -->
+        <div id="tab-mensal" class="panel">
+          <div class="alert al-g">✅ <strong>Próximos meses:</strong> Sem IPVA, sem taxas. Foco: Garagem + Pai + Mecânica
+            + Gasolina.</div>
+
+          <div class="st">📥 Receitas Fixas</div>
+          <div class="g2">
+            <div class="card">
+              <div class="c-bar" style="background:var(--g)"></div>
+              <div class="clb">💼 Salário — 5º dia útil</div>
+              <div class="vbig cg">R$ 1.000,00</div>
+              <div class="vap">(≈ R$ 1.000)</div>
+            </div>
+            <div class="card">
+              <div class="c-bar" style="background:var(--acc2)"></div>
+              <div class="clb">🚌 VT — último dia do mês</div>
+              <div class="vbig cb">R$ 230,00</div>
+              <div class="vap">(≈ R$ 230)</div>
+              <div class="vsub">Use para transporte ou combustível</div>
+            </div>
+          </div>
+
+          <div class="st">📤 Despesas — Checklist</div>
+          <div class="clist">
+            <div class="citem" id="citemGara" onclick="toggleCheck('garaMens')">
+              <div class="cbox" id="cboxGara"></div>
+              <div class="ctxt">
+                <div class="cname">🏠 Garagem</div>
+                <div class="cdue">Vence dia 10 de cada mês</div>
+              </div>
+              <div class="cval cr">R$ 150,00 <span style="color:var(--mu);font-size:9px;">(≈ R$ 150)</span></div>
+            </div>
+          </div>
+
+          <div class="st">🔧 Despesas Variáveis</div>
+          <div class="card">
+            <div class="g3">
+              <div>
+                <div class="clb" style="margin-bottom:5px;">⛽ Gasolina/mês</div><input type="number" id="inGas"
+                  class="inp" value="150" min="0" oninput="recalc()">
+                <div class="tip">≈ R$ <span id="gasAp">150</span></div>
+              </div>
+              <div>
+                <div class="clb" style="margin-bottom:5px;">🔧 Mecânica reserva</div><input type="number" id="inMec"
+                  class="inp" value="50" min="0" oninput="recalc()">
+                <div class="tip">≈ R$ <span id="mecAp">50</span></div>
+              </div>
+              <div>
+                <div class="clb" style="margin-bottom:5px;">💛 Pagamento ao pai</div><input type="number" id="inPai"
+                  class="inp" value="100" min="0" oninput="recalc()">
+                <div class="tip">≈ R$ <span id="paiAp">100</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="st">💳 Meia Tarifa</div>
+          <div class="card">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
+              <input type="checkbox" id="chkMeia" style="width:17px;height:17px;accent-color:var(--acc);">
+              Tenho cartão meia tarifa ativo
+            </label>
+            <div class="tip" style="margin-top:8px;">💡 Com meia tarifa + VT R$ 230, transporte vai quase a zero.
+              Direcione para o pai!</div>
+          </div>
+
+          <div class="st">📊 Resumo Mensal</div>
+          <div class="card" style="border-color:rgba(99,102,241,.2);">
+            <div class="rtable" id="resumoMensal"></div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ DÍVIDA PAI ══════════════════ -->
+        <div id="tab-divida" class="panel">
+          <div class="card" style="border-color:rgba(245,158,11,.22);margin-bottom:14px;">
+            <div class="clb">💛 Dívida com o Pai — Ford Fiesta 2011</div>
+            <div class="vbig cy" style="font-size:30px;" id="dvDisplay">R$ 4.000,00</div>
+            <div class="vap" id="dvAp">(≈ R$ 4.000)</div>
+            <div class="pw">
+              <div class="pl"><span>Quitado</span><span id="dvPct">0,00%</span></div>
+              <div class="pt">
+                <div class="pf" id="dvBar" style="width:0%;background:linear-gradient(90deg,var(--y),var(--o))"></div>
+              </div>
+            </div>
+            <div class="g2" style="margin-top:12px;">
+              <div>
+                <div class="clb">Total pago</div>
+                <div class="vbig cg" style="font-size:16px;" id="dvPago">R$ 0,00</div>
+                <div class="vap" id="dvPagoAp">(≈ R$ 0)</div>
+              </div>
+              <div>
+                <div class="clb">Restante</div>
+                <div class="vbig cr" style="font-size:16px;" id="dvResta">R$ 4.000,00</div>
+                <div class="vap" id="dvRestaAp">(≈ R$ 4.000)</div>
+              </div>
+            </div>
+            <div class="vsub" id="dvPrevisao" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="st">💰 Registrar Pagamento ao Pai</div>
+          <div class="card">
+            <div class="row">
+              <input type="number" id="pvValor" class="inp" placeholder="Valor exato (ex: 100.00)"
+                style="flex:2;min-width:130px;">
+              <input type="text" id="pvDesc" class="inp" placeholder="Obs. (ex: Abril/2026)"
+                style="flex:2;min-width:130px;">
+              <button class="btn pri" onclick="registrar()"><i class='bx bx-check-circle'></i> Registrar</button>
+            </div>
+          </div>
+
+          <div class="st">📋 Histórico de Pagamentos</div>
+          <div id="dvHist">
+            <div style="text-align:center;color:var(--mu);padding:24px;font-size:13px;">Nenhum pagamento registrado.
+            </div>
+          </div>
+          <div style="margin-top:10px;"><button class="btn dan" onclick="resetDv()" style="font-size:12px;"><i
+                class='bx bx-trash'></i> Limpar histórico</button></div>
+
+          <div class="st">📈 Simulador de Quitação</div>
+          <div class="card">
+            <div class="clb">Arraste para simular o pagamento mensal ao pai</div>
+            <input type="range" id="simSlide" min="50" max="500" step="10" value="100" oninput="simular(this.value)">
+            <div id="simRes"></div>
+          </div>
+        </div>
+
+        <!-- ══════════════════ PLANEJAMENTO ══════════════════ -->
+        <div id="tab-plan" class="panel">
+          <div class="st">🗓️ Linha do Tempo 2026–2027</div>
+          <div class="tl" id="tlEl"></div>
+
+          <div class="st">🎯 Metas Pessoais</div>
+          <div class="clist" id="metasList"></div>
+
+          <div class="st">📊 Projeção Anual</div>
+          <div class="card">
+            <div id="projecaoEl"></div>
+          </div>
+
+          <div class="st">💡 Dicas para o Fiesta 1.0 Flex</div>
+          <div class="swipe-row sw-dicas">
+            <div class="swipe-inner" id="dicasInner">
+              <div class="card">
+                <div style="font-size:22px;margin-bottom:8px;">⛽</div>
+                <div style="font-size:13px;font-weight:700;margin-bottom:5px;">Economize Gasolina</div>
+                <div class="tip">~13 km/L cidade. Pneus 30–32 PSI. Álcool se &lt;70% gasolina.</div>
+              </div>
+              <div class="card">
+                <div style="font-size:22px;margin-bottom:8px;">🔧</div>
+                <div style="font-size:13px;font-weight:700;margin-bottom:5px;">Revisão Preventiva</div>
+                <div class="tip">Óleo a cada 5.000 km (≈ R$ 80–120). Reserve R$ 50/mês.</div>
+              </div>
+              <div class="card">
+                <div style="font-size:22px;margin-bottom:8px;">💳</div>
+                <div style="font-size:13px;font-weight:700;margin-bottom:5px;">Meia Tarifa</div>
+                <div class="tip">Com meia tarifa + VT R$ 230, transporte quase zero. Mais verba pro pai!</div>
+              </div>
+              <div class="card">
+                <div style="font-size:22px;margin-bottom:8px;">📅</div>
+                <div style="font-size:13px;font-weight:700;margin-bottom:5px;">Prepare 2027</div>
+                <div class="tip">IPVA R$ 995,24 + Lic. R$ 174,08 = R$ 1.169,32. Guarde ~R$ 97/mês já!</div>
+              </div>
+            </div>
+            <div class="swipe-dots" id="dicasDots"></div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /shell -->
+
+  <!-- BOTTOM NAV MOBILE -->
+  <nav class="mob-nav">
+    <div class="mob-nav-inner">
+      <button class="mob-btn on" data-p="dash" onclick="goTo('dash',this)"><span class="mi"><i
+            class='bx bx-grid-alt'></i></span><span class="ml">Início</span></button>
+      <button class="mob-btn" data-p="tx" onclick="goTo('tx',this)"><span class="mi"><i
+            class='bx bx-transfer-alt'></i></span><span class="ml">Transações</span></button>
+      <button class="mob-btn" data-p="este" onclick="goTo('este',this)"><span class="mi"><i
+            class='bx bx-wallet-alt'></i></span><span class="ml">Este Mês</span></button>
+      <button class="mob-btn" data-p="divida" onclick="goTo('divida',this)"><span class="mi">💛</span><span
+          class="ml">Dívida</span></button>
+      <button class="mob-btn" data-p="plan" onclick="goTo('plan',this)"><span class="mi"><i
+            class='bx bx-target-lock'></i></span><span class="ml">Plano</span></button>
+    </div>
+  </nav>
+
+  <!-- MODAL NOVA TRANSAÇÃO -->
+  <div class="modal hidden" id="txModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()"><i class='bx bx-x'></i></button>
+      <div class="modal-title" id="modalTitle">Nova Transação</div>
+      <div class="modal-sub">Registre uma entrada ou saída do seu orçamento</div>
+      <div class="field">
+        <label>Descrição</label>
+        <input class="field-inp" id="txDesc" type="text" placeholder="Ex: Salário, Gasolina, VT...">
+      </div>
+      <div class="field">
+        <label>Categoria</label>
+        <input class="field-inp" id="txCat" type="text" placeholder="Ex: Renda, Transporte, Alimentação...">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Tipo</label>
+          <select class="field-inp" id="txTipo">
+            <option value="income">✅ Entrada</option>
+            <option value="expense">❌ Saída</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Valor (R$)</label>
+          <input class="field-inp" id="txVal" type="number" step="0.01" min="0" placeholder="0,00">
+        </div>
+      </div>
+      <div class="field">
+        <label>Data</label>
+        <input class="field-inp" id="txData" type="date">
+      </div>
+      <button class="btn pri full" onclick="saveTx()" style="margin-top:4px;padding:12px;">
+        <i class='bx bx-save'></i> <span id="modalBtnTxt">Salvar transação</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    // ═══════════════════════════════════════
+    // CONSTANTES FIESTA
+    // ═══════════════════════════════════════
+    const K = {
+      IPVA_PARC: 199.05, IPVA_N: 5,
+      LIC: 174.08, TRANSF: 295.83, GARAGEM: 150.00,
+      DIVIDA_INI: 4000.00, SALARIO: 1000.00, VT: 230.00, RENDA: 1230.00,
+    };
+
+    const fmt = v => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtC = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const ap = v => Math.round(v);
+    const $ = id => document.getElementById(id);
+    const set = (id, fn) => { const e = $(id); if (e) fn(e); };
+    const today = () => new Date().toISOString().slice(0, 10);
+
+    // ═══════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════
+    function defState() {
+      return {
+        // Fiesta
+        ipva: [true, true, true, false, false],
+        licPago: false, transfPago: false, garaPago: false, garaMensPago: false,
+        dividaAtual: 4000.00, pagamentos: [], metas: {},
+        // Transações
+        transactions: [],
+        txEditId: null,
+      };
+    }
+
+    let S = (() => {
+      try { const r = localStorage.getItem('ff27'); return r ? { ...defState(), ...JSON.parse(r) } : defState(); }
+      catch { return defState(); }
+    })();
+    let _dirty = false;
+    let _editTxId = null;
+
+    function save() {
+      try { localStorage.setItem('ff27', JSON.stringify(S)); } catch { }
+      _dirty = true;
+      set('saveDot', e => e.classList.add('dirty'));
+      set('saveTxt', e => e.textContent = 'Não salvo');
+    }
+    function markClean(src) {
+      _dirty = false;
+      set('saveDot', e => e.classList.remove('dirty'));
+      set('saveTxt', e => e.textContent = src === 'file' ? '✅ Salvo' : '✅ Carregado');
+      setTimeout(() => set('saveTxt', e => e.textContent = 'Salvo'), 3000);
+    }
+    window.addEventListener('beforeunload', e => {
+      if (_dirty) { e.preventDefault(); e.returnValue = 'Alterações não salvas!'; }
+    });
+
+    // ═══════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════
+    window.onload = () => {
+      const M = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+      const n = new Date();
+      set('sbDate', e => e.textContent = M[n.getMonth()] + ' ' + n.getFullYear());
+      $('txData').value = today();
+
+      syncChk();
+      renderIPVA();
+      renderTimeline();
+      renderMetas();
+      renderHistorico();
+      renderTx();
+      recalc();
+      simular(100);
+      setTimeout(() => initAllSwipes(), 80);
+    };
+
+    // ═══════════════════════════════════════
+    // NAVEGAÇÃO
+    // ═══════════════════════════════════════
+    const TITLES = { dash: 'Dashboard', tx: 'Transações', este: 'Este Mês', mensal: 'Mensal', divida: 'Dívida Pai', plan: 'Planejamento' };
+
+    function goTo(name, el) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+      document.querySelectorAll('.nav, .mob-btn').forEach(n => n.classList.remove('on'));
+      $('tab-' + name)?.classList.add('on');
+      el.classList.add('on');
+      // sync sidebar + mob nav
+      document.querySelectorAll(`[data-p="${name}"]`).forEach(x => x.classList.add('on'));
+      set('topTitle', e => e.textContent = TITLES[name] || name);
+      closeSb();
+    }
+    function toggleSb() { const sb = $('sidebar'), ov = $('overlay'); const o = sb.classList.toggle('open'); ov.classList.toggle('show', o); }
+    function closeSb() { $('sidebar').classList.remove('open'); $('overlay').classList.remove('show'); }
+
+    // ═══════════════════════════════════════
+    // IPVA
+    // ═══════════════════════════════════════
+    function renderIPVA() {
+      const inner = $('ipvaInner'); if (!inner) return;
+      inner.innerHTML = '';
+      ['1ª', '2ª', '3ª', '4ª', '5ª'].forEach((nome, i) => {
+        const pago = S.ipva[i], lk = i <= 2;
+        const d = document.createElement('div');
+        d.className = 'ibox' + (pago ? ' paid' : '') + (lk ? ' lk' : '');
+        d.innerHTML = `<div class="ib-n">${nome}</div><div class="ib-v">R$ 199,05</div><div class="ib-a">(≈ R$ 200)</div><div class="ib-s">${pago ? '✅ Paga' : '⏳ Pendente'}</div>`;
+        if (!lk) d.onclick = () => { S.ipva[i] = !S.ipva[i]; save(); renderIPVA(); recalc(); };
+        inner.appendChild(d);
+      });
+      initSwipeDots('ipvaInner', 'ipvaDots');
+      updIPVA();
+    }
+    function updIPVA() {
+      const pagas = S.ipva.filter(Boolean).length;
+      const pct = (pagas / K.IPVA_N) * 100;
+      const rest = (K.IPVA_N - pagas) * K.IPVA_PARC;
+      set('ipvaBarDash', e => e.style.width = pct + '%');
+      set('ipvaProgDash', e => e.textContent = `${pagas}/5`);
+      set('ipvaBadgeDash', e => { e.className = pagas === 5 ? 'badge bg' : 'badge by'; e.textContent = pagas === 5 ? '✅ Quitado' : `${pagas}/5`; });
+      set('ipvaDescDash', e => { const f = K.IPVA_N - pagas; e.textContent = f > 0 ? `Faltam ${f} parcela${f > 1 ? 's' : ''} = R$ ${fmt(rest)} (≈ R$ ${ap(rest)})` : '✅ Quitado!'; });
+      set('ipvaRestVal', e => e.textContent = `R$ ${fmt(rest)}`);
+      set('ipvaRestAp', e => e.textContent = `(≈ R$ ${ap(rest)})`);
+      set('nbEste', e => { const f = K.IPVA_N - pagas; e.textContent = f > 0 ? f : '✓'; e.className = f > 0 ? 'nbadge' : 'nbadge ok'; });
+    }
+
+    // ═══════════════════════════════════════
+    // TOGGLES CHECKBOXES
+    // ═══════════════════════════════════════
+    function toggle(tipo) {
+      if (tipo === 'lic') S.licPago = $('chkLic').checked;
+      if (tipo === 'transf') S.transfPago = $('chkTransf').checked;
+      if (tipo === 'gara') S.garaPago = $('chkGara').checked;
+      save(); syncChk(); recalc();
+    }
+    function toggleCheck(id) { S[id] = !S[id]; save(); syncChk(); recalc(); }
+    function syncChk() {
+      const sc = (id, v) => { const e = $(id); if (e) e.checked = v; };
+      sc('chkLic', S.licPago); sc('chkTransf', S.transfPago); sc('chkGara', S.garaPago); sc('chkGaraMens', S.garaMensPago || false);
+      bdg('licBadge', S.licPago); bdg('transfBadge', S.transfPago); bdg('garaBadge', S.garaPago);
+      const ci = $('citemGara'), cb = $('cboxGara');
+      if (ci) ci.className = 'citem' + (S.garaMensPago ? ' done' : '');
+      if (cb) cb.textContent = S.garaMensPago ? '✓' : '';
+    }
+    function bdg(id, pago) { set(id, e => { e.className = pago ? 'badge bg' : 'badge by'; e.textContent = pago ? '✅' : '⏳'; }); }
+
+    // ═══════════════════════════════════════
+    // RECALC (cálculos fiesta + dashboard)
+    // ═══════════════════════════════════════
+    function recalc() {
+      updIPVA();
+      const pagas = S.ipva.filter(Boolean).length;
+      const ipvaRest = (K.IPVA_N - pagas) * K.IPVA_PARC;
+      const gas = parseFloat($('inGas')?.value) || 0;
+      const mec = parseFloat($('inMec')?.value) || 0;
+      const pai = parseFloat($('inPai')?.value) || 0;
+      set('gasAp', e => e.textContent = ap(gas));
+      set('mecAp', e => e.textContent = ap(mec));
+      set('paiAp', e => e.textContent = ap(pai));
+
+      // Este mês
+      const totalEste = ipvaRest + K.LIC + K.TRANSF + K.GARAGEM;
+      const sobraEste = K.RENDA - totalEste;
+      set('esteTot', e => e.textContent = `R$ ${fmt(totalEste)}`);
+      set('esteTotAp', e => e.textContent = `(≈ R$ ${ap(totalEste)})`);
+      set('estePctBar', e => e.style.width = Math.min((totalEste / K.RENDA) * 100, 100) + '%');
+      set('estePctTxt', e => e.textContent = ((totalEste / K.RENDA) * 100).toFixed(1) + '% da renda');
+      set('esteSobra', e => { e.textContent = sobraEste >= 0 ? `✅ Sobra R$ ${fmt(sobraEste)} (≈ R$ ${ap(sobraEste)}) após quitar tudo` : `⚠️ Excede a renda em R$ ${fmt(Math.abs(sobraEste))}`; e.style.color = sobraEste >= 0 ? 'var(--g)' : 'var(--r)'; });
+
+      renderTable('resumoEsteMes', [
+        { l: '💰 Renda (Salário + VT)', v: K.RENDA, sign: '+', cor: 'var(--g)' },
+        { l: `📋 IPVA ${K.IPVA_N - pagas}× R$ 199,05`, v: ipvaRest, sign: '-', cor: 'var(--y)' },
+        { l: '📄 Licenciamento', v: K.LIC, sign: '-', cor: 'var(--y)' },
+        { l: '🔄 Transferência', v: K.TRANSF, sign: '-', cor: 'var(--y)' },
+        { l: '🏠 Garagem (dia 10)', v: K.GARAGEM, sign: '-', cor: 'var(--r)' },
+      ], sobraEste, 'SALDO RESTANTE');
+
+      // Mensal
+      const saldoMensal = K.RENDA - K.GARAGEM - gas - mec - pai;
+      const pctMensal = ((K.GARAGEM + gas + mec + pai) / K.RENDA) * 100;
+      renderTable('resumoMensal', [
+        { l: '💰 Salário (5º dia útil)', v: K.SALARIO, sign: '+', cor: 'var(--g)' },
+        { l: '🚌 VT (último dia)', v: K.VT, sign: '+', cor: 'var(--acc2)' },
+        { l: '🏠 Garagem (dia 10)', v: K.GARAGEM, sign: '-', cor: 'var(--r)' },
+        { l: '⛽ Gasolina', v: gas, sign: '-', cor: 'var(--o)' },
+        { l: '🔧 Mecânica reserva', v: mec, sign: '-', cor: 'var(--mu2)' },
+        { l: '💛 Pagamento ao pai', v: pai, sign: '-', cor: 'var(--y)' },
+      ], saldoMensal, 'SALDO LIVRE');
+
+      // Dashboard stats
+      // ─── SALDO REAL NA CONTA ───
+      const txInc = S.transactions.filter(t => t.tipo === 'income').reduce((s, t) => s + t.val, 0);
+      const txExp = S.transactions.filter(t => t.tipo === 'expense').reduce((s, t) => s + t.val, 0);
+      const garaFoiPago = S.garaPago ? K.GARAGEM : 0;
+      const licFoiPago = S.licPago ? K.LIC : 0;
+      const transfFoiPago = S.transfPago ? K.TRANSF : 0;
+      const ipvaPagoAgr = S.ipva.slice(3).filter(Boolean).length * K.IPVA_PARC;
+      const totalSaiu = garaFoiPago + licFoiPago + transfFoiPago + ipvaPagoAgr + txExp;
+      const totalEntrou = txInc;
+      const saldoConta = totalEntrou - totalSaiu;
+      const garaPend = !S.garaPago ? K.GARAGEM : 0;
+      const licPend = !S.licPago ? K.LIC : 0;
+      const transfPend = !S.transfPago ? K.TRANSF : 0;
+      const ipvaPend = S.ipva.slice(3).filter(v => !v).length * K.IPVA_PARC;
+      const totalPend = garaPend + licPend + transfPend + ipvaPend;
+      const saldoAposTudo = saldoConta - totalPend;
+      const pctComp = totalEntrou > 0 ? Math.min(((totalSaiu + totalPend) / totalEntrou) * 100, 100) : 0;
+
+      set('saldoContaVal', e => { e.textContent = `R$ ${fmt(saldoConta)}`; e.style.color = saldoConta >= 0 ? 'var(--g)' : 'var(--r)'; });
+      set('saldoContaAp', e => e.textContent = `Se pagar o restante: R$ ${fmt(saldoAposTudo)} (≈ R$ ${ap(saldoAposTudo)})`);
+      set('saldoContaMsg', e => {
+        if (saldoConta < 0) { e.textContent = '⚠️ Conta no vermelho! Verifique os gastos.'; e.style.color = 'var(--r)'; }
+        else if (saldoAposTudo < 0) { e.textContent = '⚠️ Após pagar tudo pendente, ficará negativo!'; e.style.color = 'var(--y)'; }
+        else { e.textContent = `✅ Após pagar tudo, sobra R$ ${fmt(saldoAposTudo)}`; e.style.color = 'var(--g)'; }
+      });
+      set('saldoTotEntrou', e => e.textContent = `R$ ${fmt(totalEntrou)}`);
+      set('saldoTotSaiu', e => e.textContent = `R$ ${fmt(totalSaiu)}`);
+      set('saldoTotPendente', e => e.textContent = `R$ ${fmt(totalPend)}`);
+      set('saldoPctComp', e => e.textContent = pctComp.toFixed(0) + '%');
+      set('saldoBarComp', e => { e.style.width = pctComp + '%'; e.style.background = pctComp > 80 ? 'linear-gradient(90deg,var(--y),var(--r))' : 'linear-gradient(90deg,var(--acc),var(--acc2))'; });
+
+      renderDetalheContas(garaFoiPago, licFoiPago, transfFoiPago, ipvaPagoAgr, txInc, txExp);
+
+      set('sc-saldo', e => { e.textContent = `R$ ${fmt(saldoAposTudo)}`; e.style.color = saldoAposTudo >= 0 ? 'var(--g)' : 'var(--r)'; });
+      set('sc-saldoGlow', e => e.style.background = saldoAposTudo >= 0 ? 'var(--g)' : 'var(--r)');
+      set('topSaldo', e => { e.textContent = `Na conta: ${fmtC(saldoConta)}`; e.className = `chip ${saldoConta >= 0 ? 'chip-g' : 'chip-r'}`; e.style.display = 'inline-flex'; });
+
+      set('dashSaldoMens', e => { e.textContent = `R$ ${fmt(saldoMensal)}`; e.style.color = saldoMensal >= 0 ? 'var(--g)' : 'var(--r)'; });
+      set('dashSaldoMensAp', e => e.textContent = `(≈ R$ ${ap(saldoMensal)})`);
+      set('dashPctMens', e => e.textContent = pctMensal.toFixed(0) + '%');
+      set('dashBarMens', e => e.style.width = Math.min(pctMensal, 100) + '%');
+
+      renderDashCheck(ipvaRest, pagas);
+      set('dashAviso', e => {
+        if (pagas < 5) e.textContent = `📋 Faltam ${K.IPVA_N - pagas} parcela(s) IPVA = R$ ${fmt(ipvaRest)} + Lic. R$ ${fmt(K.LIC)} + Transf. R$ ${fmt(K.TRANSF)}. Quite tudo este mês!`;
+        else e.textContent = '✅ IPVA quitado! Foco: Garagem R$ 150/mês + dívida pai + reserva mecânica.';
+      });
+
+      updDivida(pai);
+      simular(parseFloat($('simSlide')?.value) || 100);
+      renderProjecao(gas, mec, pai);
+      renderTxSummaryDash();
+    }
+
+    function renderTable(id, rows, saldo, label) {
+      set(id, e => {
+        e.innerHTML = rows.map(r => `<div class="rtrow"><span class="rtrow-lab">${r.l}</span><span class="rtrow-val" style="color:${r.cor};">${r.sign} R$ ${fmt(r.v)} <span style="color:var(--mu);font-size:9px;">(≈ R$ ${ap(r.v)})</span></span></div>`).join('') +
+          `<div class="rtrow rttot"><span>${label}</span><span style="color:${saldo >= 0 ? 'var(--g)' : 'var(--r)'};">R$ ${fmt(saldo)} <span style="font-size:10px;color:var(--mu);">(≈ R$ ${ap(saldo)})</span></span></div>`;
+      });
+    }
+
+    function renderDashCheck(ipvaRest, pagas) {
+      const inner = $('pendInner'); if (!inner) return;
+      const items = [
+        { ico: '📋', lab: `IPVA: ${K.IPVA_N - pagas} parc.`, val: `R$ ${fmt(ipvaRest)}`, ap: `≈ R$ ${ap(ipvaRest)}`, cor: 'var(--y)', pago: pagas === 5 },
+        { ico: '📄', lab: 'Licenciamento', val: `R$ ${fmt(K.LIC)}`, ap: `≈ R$ ${ap(K.LIC)}`, cor: 'var(--y)', pago: S.licPago },
+        { ico: '🔄', lab: 'Transferência', val: `R$ ${fmt(K.TRANSF)}`, ap: `≈ R$ ${ap(K.TRANSF)}`, cor: 'var(--y)', pago: S.transfPago },
+        { ico: '🏠', lab: 'Garagem (dia 10)', val: `R$ ${fmt(K.GARAGEM)}`, ap: `≈ R$ ${ap(K.GARAGEM)}`, cor: 'var(--r)', pago: S.garaPago },
+      ];
+      inner.innerHTML = items.map(it => `<div class="pend-c ${it.pago ? 'done' : ''}"><div class="pc-ico">${it.ico}</div><div class="pc-lbl">${it.lab}</div><div class="pc-val" style="color:${it.cor};">${it.val}</div><div class="pc-ap">${it.ap}</div><div class="pc-st">${it.pago ? '✅ Pago' : '⏳ Pendente'}</div></div>`).join('');
+      initSwipeDots('pendInner', 'pendDots');
+    }
+
+    function renderDetalheContas(garaFoiPago, licFoiPago, transfFoiPago, ipvaPagoAgr, txInc, txExp) {
+      const el = $('detalheContas'); if (!el) return;
+
+      // Entradas fixas
+      const entradas = [
+        { ico: '💼', name: 'Salário', sub: '5º dia útil', val: K.SALARIO, tipo: 'entrada' },
+        { ico: '🚌', name: 'Vale Transporte', sub: 'último dia do mês', val: K.VT, tipo: 'entrada' },
+      ];
+      // Adiciona tx entradas se houver
+      const txsInc = S.transactions.filter(t => t.tipo === 'income');
+      txsInc.forEach(t => entradas.push({ ico: '➕', name: t.desc, sub: t.cat + ' · ' + new Date(t.data + 'T12:00').toLocaleDateString('pt-BR'), val: t.val, tipo: 'entrada' }));
+
+      // Saídas (Fiesta, marcadas)
+      const saidas = [];
+      const pagas = S.ipva.filter(Boolean).length;
+      const ipvaPagoN = S.ipva.slice(3).filter(Boolean).length;
+      if (ipvaPagoN > 0) saidas.push({ ico: '📋', name: `IPVA — ${ipvaPagoN} parcela(s) pagas`, sub: 'R$ 199,05 × ' + ipvaPagoN, val: ipvaPagoAgr, tipo: 'saida-pago' });
+      if (licFoiPago > 0) saidas.push({ ico: '📄', name: 'Licenciamento — PAGO', sub: 'R$ 174,08', val: licFoiPago, tipo: 'saida-pago' });
+      if (transfFoiPago > 0) saidas.push({ ico: '🔄', name: 'Transferência — PAGO', sub: 'R$ 295,83', val: transfFoiPago, tipo: 'saida-pago' });
+      if (garaFoiPago > 0) saidas.push({ ico: '🏠', name: 'Garagem — PAGO', sub: 'dia 10', val: garaFoiPago, tipo: 'saida-pago' });
+      // Adiciona tx saídas
+      const txsExp = S.transactions.filter(t => t.tipo === 'expense');
+      txsExp.forEach(t => saidas.push({ ico: '➖', name: t.desc, sub: t.cat + ' · ' + new Date(t.data + 'T12:00').toLocaleDateString('pt-BR'), val: t.val, tipo: 'saida-pago' }));
+
+      // Pendentes
+      const pendentes = [];
+      const ipvaPendN = S.ipva.slice(3).filter(v => !v).length;
+      if (ipvaPendN > 0) pendentes.push({ ico: '📋', name: `IPVA — ${ipvaPendN} parcela(s) a pagar`, sub: 'R$ 199,05 × ' + ipvaPendN, val: ipvaPendN * K.IPVA_PARC });
+      if (!S.licPago) pendentes.push({ ico: '📄', name: 'Licenciamento', sub: 'vence 30/09/2026', val: K.LIC });
+      if (!S.transfPago) pendentes.push({ ico: '🔄', name: 'Taxa de Transferência', sub: 'pendente', val: K.TRANSF });
+      if (!S.garaPago) pendentes.push({ ico: '🏠', name: 'Garagem', sub: 'vence dia 10', val: K.GARAGEM });
+
+      const rowHtml = (items, cor, pago) => items.map(it => `
+    <div class="dc-row ${pago ? 'pago' : ''}">
+      <div class="dc-ico">${it.ico}</div>
+      <div class="dc-info"><div class="dc-name">${it.name}</div><div class="dc-sub">${it.sub}</div></div>
+      <div class="dc-val" style="color:${cor};">${pago ? '-' : pago === false ? '⏳' : ''} R$ ${fmt(it.val)}</div>
+      <div class="dc-badge"><span class="badge ${pago ? 'bg' : 'by'}">${pago ? '✅' : '⏳'}</span></div>
+    </div>`).join('');
+
+      const entHtml = (items) => items.map(it => `
+    <div class="dc-row">
+      <div class="dc-ico">${it.ico}</div>
+      <div class="dc-info"><div class="dc-name">${it.name}</div><div class="dc-sub">${it.sub}</div></div>
+      <div class="dc-val cg">+ R$ ${fmt(it.val)}</div>
+      <div class="dc-badge"><span class="badge bg">✅</span></div>
+    </div>`).join('');
+
+      el.innerHTML =
+        (entradas.length ? `<div class="dc-header">✅ Entradas — R$ ${fmt(entradas.reduce((s, i) => s + i.val, 0))}</div>${entHtml(entradas)}` : '') +
+        (saidas.length ? `<div class="dc-header">❌ Saídas pagas — R$ ${fmt(saidas.reduce((s, i) => s + i.val, 0))}</div>${rowHtml(saidas, 'var(--r)', true)}` : '') +
+        (pendentes.length ? `<div class="dc-header">⏳ Pendente — R$ ${fmt(pendentes.reduce((s, i) => s + i.val, 0))}</div>${rowHtml(pendentes, 'var(--y)', false)}` : '') +
+        (!entradas.length && !saidas.length && !pendentes.length ? '<div style="padding:20px;text-align:center;color:var(--mu);font-size:13px;">Registre transações e marque pagamentos para ver o detalhamento.</div>' : '');
+    }
+
+    // ═══════════════════════════════════════
+    // DÍVIDA PAI
+    // ═══════════════════════════════════════
+    function updDivida(paiMes) {
+      paiMes = paiMes || 100;
+      const pago = K.DIVIDA_INI - S.dividaAtual;
+      const pct = (pago / K.DIVIDA_INI) * 100;
+      const m = S.dividaAtual > 0 ? Math.ceil(S.dividaAtual / paiMes) : 0;
+      set('sc-divida', e => e.textContent = `R$ ${fmt(S.dividaAtual)}`);
+      set('sc-dividaAp', e => e.textContent = `(≈ R$ ${ap(S.dividaAtual)})`);
+      set('dvDisplayDash', e => e.textContent = `R$ ${fmt(S.dividaAtual)}`);
+      set('dvPctDash', e => e.textContent = pct.toFixed(1) + '%');
+      set('dvBarDash', e => e.style.width = pct + '%');
+      set('dvPrevDash', e => e.textContent = S.dividaAtual <= 0 ? '🎉 Quitada!' : m > 0 ? `Pagando R$ ${fmt(paiMes)}/mês → ~${m} meses` : '');
+      set('dvDisplay', e => e.textContent = `R$ ${fmt(S.dividaAtual)}`);
+      set('dvAp', e => e.textContent = `(≈ R$ ${ap(S.dividaAtual)})`);
+      set('dvBar', e => e.style.width = pct + '%');
+      set('dvPct', e => e.textContent = pct.toFixed(2) + '%');
+      set('dvPago', e => e.textContent = `R$ ${fmt(pago)}`);
+      set('dvPagoAp', e => e.textContent = `(≈ R$ ${ap(pago)})`);
+      set('dvResta', e => e.textContent = `R$ ${fmt(S.dividaAtual)}`);
+      set('dvRestaAp', e => e.textContent = `(≈ R$ ${ap(S.dividaAtual)})`);
+      set('dvPrevisao', e => e.textContent = S.dividaAtual <= 0 ? '🎉 Dívida totalmente quitada! Parabéns!' : m > 0 ? `📅 Pagando R$ ${fmt(paiMes)}/mês → ~${m} meses (~${(m / 12).toFixed(1)} anos)` : '');
+    }
+    function registrar() {
+      const v = parseFloat($('pvValor')?.value);
+      const d = $('pvDesc')?.value || 'Pagamento';
+      if (!v || v <= 0) { toast('Digite um valor válido!', 'tr'); return; }
+      if (v > S.dividaAtual) { toast(`Valor maior que a dívida restante R$ ${fmt(S.dividaAtual)}!`, 'tr'); return; }
+      S.dividaAtual = parseFloat((S.dividaAtual - v).toFixed(2));
+      S.pagamentos.unshift({ val: v, desc: d, data: new Date().toLocaleDateString('pt-BR'), resta: S.dividaAtual });
+      $('pvValor').value = ''; $('pvDesc').value = '';
+      save(); renderHistorico(); recalc();
+      toast(`✅ Pagamento de R$ ${fmt(v)} registrado!`, 'tg');
+    }
+    function renderHistorico() {
+      const el = $('dvHist'); if (!el) return;
+      if (!S.pagamentos.length) { el.innerHTML = '<div style="text-align:center;color:var(--mu);padding:24px;font-size:13px;">Nenhum pagamento registrado.</div>'; return; }
+      el.innerHTML = S.pagamentos.map(p => `
+    <div class="hist-row">
+      <div><div style="font-weight:600;">${p.desc}</div><div style="color:var(--mu);font-size:11px;margin-top:2px;">${p.data}</div></div>
+      <div style="text-align:right;">
+        <div style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--g);">- R$ ${fmt(p.val)} <span style="color:var(--mu);font-size:9px;">(≈ R$ ${ap(p.val)})</span></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px;">Restou: R$ ${fmt(p.resta)} (≈ R$ ${ap(p.resta)})</div>
+      </div>
+    </div>`).join('');
+    }
+    function resetDv() {
+      if (!confirm('Apagar histórico e voltar dívida para R$ 4.000,00?')) return;
+      S.dividaAtual = K.DIVIDA_INI; S.pagamentos = [];
+      save(); renderHistorico(); recalc();
+    }
+    function simular(v) {
+      v = parseFloat(v) || 100;
+      const m = S.dividaAtual > 0 ? Math.ceil(S.dividaAtual / v) : 0;
+      set('simRes', e => e.innerHTML = `<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;">
+    <div><div class="clb">Pagamento/mês</div><div class="vbig ca" style="font-size:18px;">R$ ${fmt(v)}</div><div class="vap">(≈ R$ ${ap(v)})</div></div>
+    <div><div class="clb">Tempo p/ quitar</div><div class="vbig cy" style="font-size:18px;">${m} meses</div><div class="vap">(≈ ${(m / 12).toFixed(1)} anos)</div></div>
+    <div><div class="clb">Dívida atual</div><div class="vbig cr" style="font-size:18px;">R$ ${fmt(S.dividaAtual)}</div><div class="vap">(≈ R$ ${ap(S.dividaAtual)})</div></div>
+  </div>`);
+    }
+
+    // ═══════════════════════════════════════
+    // TRANSAÇÕES
+    // ═══════════════════════════════════════
+    function openModal(id) {
+      _editTxId = id || null;
+      const modal = $('txModal');
+      if (_editTxId) {
+        const tx = S.transactions.find(t => t.id === _editTxId);
+        if (tx) {
+          $('txDesc').value = tx.desc; $('txCat').value = tx.cat;
+          $('txTipo').value = tx.tipo; $('txVal').value = tx.val; $('txData').value = tx.data;
+        }
+        set('modalTitle', e => e.textContent = 'Editar Transação');
+        set('modalBtnTxt', e => e.textContent = 'Salvar alterações');
+      } else {
+        $('txDesc').value = ''; $('txCat').value = '';
+        $('txTipo').value = 'income'; $('txVal').value = ''; $('txData').value = today();
+        set('modalTitle', e => e.textContent = 'Nova Transação');
+        set('modalBtnTxt', e => e.textContent = 'Salvar transação');
+      }
+      modal.classList.remove('hidden');
+      setTimeout(() => $('txDesc').focus(), 50);
+    }
+    function closeModal() { $('txModal').classList.add('hidden'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    function saveTx() {
+      const desc = ($('txDesc').value || '').trim();
+      const cat = ($('txCat').value || '').trim();
+      const tipo = $('txTipo').value;
+      const val = parseFloat($('txVal').value);
+      const data = $('txData').value;
+      if (!desc) { toast('Informe a descrição!', 'tr'); return; }
+      if (!cat) { toast('Informe a categoria!', 'tr'); return; }
+      if (!val || val <= 0) { toast('Valor inválido!', 'tr'); return; }
+      if (!data) { toast('Informe a data!', 'tr'); return; }
+
+      if (_editTxId) {
+        S.transactions = S.transactions.map(t => t.id === _editTxId ? { ...t, desc, cat, tipo, val, data } : t);
+        toast('✅ Transação atualizada!', 'tg');
+      } else {
+        S.transactions.push({ id: crypto.randomUUID(), desc, cat, tipo, val, data, criadoEm: new Date().toISOString() });
+        toast(`✅ Transação de ${fmtC(val)} salva!`, 'tg');
+      }
+      closeModal(); save(); renderTx(); recalc();
+    }
+
+    function deleteTx(id) {
+      if (!confirm('Excluir esta transação?')) return;
+      S.transactions = S.transactions.filter(t => t.id !== id);
+      save(); renderTx(); recalc();
+      toast('🗑️ Transação removida.', 'ty');
+    }
+
+    function renderTx() {
+      const q = ($('txSearch')?.value || '').toLowerCase();
+      const f = $('txFilter')?.value || 'all';
+      const list = [...S.transactions]
+        .filter(t => f === 'all' || t.tipo === f)
+        .filter(t => `${t.desc} ${t.cat}`.toLowerCase().includes(q))
+        .sort((a, b) => b.data.localeCompare(a.data));
+
+      const body = $('txBody'); if (!body) return;
+      if (!list.length) {
+        body.innerHTML = `<div class="tx-empty">${q || f !== 'all' ? 'Nenhuma transação encontrada.' : 'Nenhuma transação. Clique em <strong>Nova transação</strong> para começar.'}</div>`;
+      } else {
+        body.innerHTML = '';
+        list.forEach(t => {
+          const row = document.createElement('div');
+          row.className = 'tx-row';
+          const dateStr = new Date(t.data + 'T12:00').toLocaleDateString('pt-BR');
+          row.innerHTML = `
+        <span class="desc">${t.desc}</span>
+        <span class="cat-col"><span class="badge ${t.tipo}">${t.cat}</span></span>
+        <span class="date-col" style="color:var(--mu2);font-size:12px;">${dateStr}</span>
+        <span class="${t.tipo === 'income' ? 'val-income' : 'val-expense'}">${t.tipo === 'income' ? '+' : '-'} ${fmtC(t.val)}</span>
+        <span class="acts">
+          <button class="icbtn" onclick="openModal('${t.id}')" title="Editar"><i class='bx bx-edit-alt'></i></button>
+          <button class="icbtn del" onclick="deleteTx('${t.id}')" title="Excluir"><i class='bx bx-trash'></i></button>
+        </span>`;
+          body.appendChild(row);
+        });
+      }
+      // Update summary chips
+      const inc = S.transactions.filter(t => t.tipo === 'income').reduce((s, t) => s + t.val, 0);
+      const exp = S.transactions.filter(t => t.tipo === 'expense').reduce((s, t) => s + t.val, 0);
+      const bal = inc - exp;
+      set('txTotInc', e => e.textContent = fmtC(inc));
+      set('txTotExp', e => e.textContent = fmtC(exp));
+      set('txTotBal', e => e.textContent = fmtC(bal));
+      set('txTotBalChip', e => e.className = `chip ${bal >= 0 ? 'chip-g' : 'chip-r'}`);
+    }
+
+    function renderTxSummaryDash() {
+      const inc = S.transactions.filter(t => t.tipo === 'income').reduce((s, t) => s + t.val, 0);
+      const exp = S.transactions.filter(t => t.tipo === 'expense').reduce((s, t) => s + t.val, 0);
+      const bal = inc - exp;
+      set('dash-inc', e => e.textContent = fmtC(inc));
+      set('dash-exp', e => e.textContent = fmtC(exp));
+      set('dash-bal-txt', e => { e.textContent = fmtC(bal); e.style.color = bal >= 0 ? 'var(--g)' : 'var(--r)'; });
+      set('dash-bal-bar', e => { const pct = inc > 0 ? Math.min((inc / (inc + exp || 1)) * 100, 100) : 0; e.style.width = pct + '%'; e.style.background = bal >= 0 ? 'linear-gradient(90deg,var(--acc),var(--acc2))' : 'var(--r)'; });
+    }
+
+    // ═══════════════════════════════════════
+    // PROJEÇÃO / TIMELINE / METAS
+    // ═══════════════════════════════════════
+    function renderProjecao(gas, mec, pai) {
+      gas = gas || 150; mec = mec || 50; pai = pai || 100;
+      const el = $('projecaoEl'); if (!el) return;
+      const mR = Math.max(0, 12 - new Date().getMonth() - 1);
+      const rendaR = K.RENDA * mR, garaR = K.GARAGEM * mR, gasR = gas * mR, mecR = mec * mR, paiR = pai * mR;
+      const saldoR = rendaR - garaR - gasR - mecR - paiR;
+      const dividaFim = Math.max(0, S.dividaAtual - paiR);
+      el.innerHTML = `<div class="g2" style="margin-bottom:12px;">
+    <div><div class="clb">Renda restante (${mR} meses)</div><div class="vbig cg" style="font-size:16px;">R$ ${fmt(rendaR)}</div><div class="vap">(≈ R$ ${ap(rendaR)})</div></div>
+    <div><div class="clb">Garagem (${mR} meses)</div><div class="vbig cr" style="font-size:16px;">R$ ${fmt(garaR)}</div><div class="vap">(≈ R$ ${ap(garaR)})</div></div>
+    <div><div class="clb">Gasolina estimada</div><div class="vbig co" style="font-size:16px;">R$ ${fmt(gasR)}</div><div class="vap">(≈ R$ ${ap(gasR)})</div></div>
+    <div><div class="clb">Pago ao pai até Dez.</div><div class="vbig cy" style="font-size:16px;">R$ ${fmt(paiR)}</div><div class="vap">(≈ R$ ${ap(paiR)})</div></div>
+  </div>
+  <div style="border-top:1px solid var(--b0);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div><div class="clb">Dívida pai em Dezembro</div><div class="vbig" style="font-size:16px;color:${dividaFim === 0 ? 'var(--g)' : 'var(--y)'};">R$ ${fmt(dividaFim)}</div><div class="vap">(≈ R$ ${ap(dividaFim)})</div></div>
+    <div style="text-align:right;"><div class="clb">Saldo acumulado</div><div class="vbig cb" style="font-size:18px;">R$ ${fmt(saldoR)}</div><div class="vap">(≈ R$ ${ap(saldoR)})</div></div>
+  </div>
+  <div class="tip" style="margin-top:8px;">⚠️ Estimativa com R$ ${fmt(gas)} gasolina + R$ ${fmt(mec)} mecânica + R$ ${fmt(pai)} ao pai/mês. Ajuste na aba Mensal.</div>`;
+    }
+
+    function renderTimeline() {
+      const el = $('tlEl'); if (!el) return;
+      const ev = [
+        { i: '💸', c: 'var(--r)', t: 'Este mês — Quitar tudo', d: 'IPVA 4ª e 5ª: R$ 398,10 (≈ R$ 398)\nLicenciamento: R$ 174,08 (≈ R$ 174)\nTransferência: R$ 295,83 (≈ R$ 296)\nGaragem: R$ 150,00 (≈ R$ 150)\nTotal: R$ 1.018,01 (≈ R$ 1.018)' },
+        { i: '📅', c: 'var(--acc)', t: 'Todo mês (próximos)', d: '🏠 Garagem R$ 150 — dia 10\n💛 Pagar ao pai o que conseguir\n🔧 Mecânica: mín. R$ 50/mês\n⛽ Gasolina: ~R$ 150/mês' },
+        { i: '📄', c: 'var(--acc2)', t: '30/09/2026 — Licenciamento 2027', d: 'R$ 174,08 — guarde R$ 14,51/mês para não pesar' },
+        { i: '💛', c: 'var(--y)', t: 'Meta — Quitar dívida do pai', d: 'R$ 100/mês → ~40 meses (~3,3 anos)\nR$ 200/mês → ~20 meses (~1,7 anos)\nR$ 300/mês → ~14 meses (~1,1 anos)' },
+        { i: '📋', c: 'var(--y)', t: 'Janeiro 2027 — IPVA + Licenciamento', d: 'IPVA: R$ 995,24 · 5x de R$ 199,05\nLicenciamento: R$ 174,08\nTotal: R$ 1.169,32 (≈ R$ 1.170)' },
+      ];
+      el.innerHTML = ev.map(e => `<div class="tli"><div class="tl-dot" style="border-color:${e.c};color:${e.c};">${e.i}</div><div class="tl-c"><div class="tl-t" style="color:${e.c};">${e.t}</div><div class="tl-d">${e.d.replace(/\n/g, '<br>')}</div></div></div>`).join('');
+    }
+
+    const METAS = [
+      { id: 'm0', lab: '💸 Quitar IPVA 4ª e 5ª parcelas (R$ 398,10)' },
+      { id: 'm1', lab: '📄 Pagar licenciamento (R$ 174,08)' },
+      { id: 'm2', lab: '🔄 Pagar taxa de transferência (R$ 295,83)' },
+      { id: 'm3', lab: '💳 Conseguir cartão meia tarifa' },
+      { id: 'm4', lab: '🔧 Fazer primeira revisão de óleo' },
+      { id: 'm5', lab: '💛 Pagar R$ 500 da dívida com o pai' },
+      { id: 'm6', lab: '💛 Pagar R$ 1.000 da dívida com o pai' },
+      { id: 'm7', lab: '💛 Quitar dívida total com o pai (R$ 4.000)' },
+      { id: 'm8', lab: '🏦 Guardar R$ 174 para licenciamento 2027' },
+    ];
+    function renderMetas() {
+      const el = $('metasList'); if (!el) return;
+      el.innerHTML = '';
+      METAS.forEach(m => {
+        const done = S.metas[m.id] || false;
+        const d = document.createElement('div');
+        d.className = 'citem' + (done ? ' done' : '');
+        d.innerHTML = `<div class="cbox">${done ? '✓' : ''}</div><div class="ctxt"><div class="cname">${m.lab}</div></div>`;
+        d.onclick = () => { S.metas[m.id] = !S.metas[m.id]; save(); renderMetas(); };
+        el.appendChild(d);
+      });
+    }
+
+    // ═══════════════════════════════════════
+    // SWIPE DOTS
+    // ═══════════════════════════════════════
+    function initSwipeDots(innerId, dotsId) {
+      const inner = $(innerId), dots = $(dotsId);
+      if (!inner || !dots) return;
+      if (window.innerWidth >= 769) { dots.innerHTML = ''; return; }
+      const items = inner.children; if (!items.length) return;
+      dots.innerHTML = '';
+      for (let i = 0; i < items.length; i++) { const s = document.createElement('span'); if (i === 0) s.classList.add('on'); dots.appendChild(s); }
+      const row = inner.parentElement;
+      const key = '_sw_' + innerId;
+      if (row[key]) return; row[key] = true;
+      row.addEventListener('scroll', () => {
+        const sl = row.scrollLeft; let cl = 0, md = Infinity;
+        Array.from(items).forEach((item, i) => { const d = Math.abs(item.offsetLeft - sl); if (d < md) { md = d; cl = i; } });
+        Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === cl));
+      }, { passive: true });
+    }
+    function initAllSwipes() {
+      ['statInner', 'pendInner', 'dicasInner', 'ipvaInner'].forEach(id => { if (!$(id)) return; initSwipeDots(id, id.replace('Inner', 'Dots')); });
+    }
+    window.addEventListener('resize', initAllSwipes);
+
+    // ═══════════════════════════════════════
+    // SAVE / LOAD
+    // ═══════════════════════════════════════
+    function exportarJSON() {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const n = new Date();
+      const ts = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+      a.href = url; a.download = `fiesta-financas-${ts}.json`; a.click(); URL.revokeObjectURL(url);
+      markClean('file'); toast('💾 Arquivo salvo!', 'tg');
+    }
+    function importarJSON(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed.dividaAtual === 'undefined' || !Array.isArray(parsed.ipva)) { toast('⚠️ Arquivo inválido.', 'tr'); return; }
+          S = { ...defState(), ...parsed };
+          if (!S.transactions) S.transactions = [];
+          localStorage.setItem('ff27', JSON.stringify(S));
+          syncChk(); renderIPVA(); renderTimeline(); renderMetas(); renderHistorico(); renderTx(); recalc(); simular(parseFloat($('simSlide')?.value) || 100);
+          setTimeout(() => initAllSwipes(), 80);
+          markClean('load'); toast('📂 Dados carregados!', 'tg');
+        } catch { toast('❌ Erro ao ler o arquivo.', 'tr'); }
+      };
+      reader.readAsText(file); event.target.value = '';
+    }
+    function resetTudo() {
+      if (!confirm('⚠️ Isso apagará TODOS os dados incluindo transações. Continuar?')) return;
+      S = defState();
+      localStorage.setItem('ff27', JSON.stringify(S));
+      syncChk(); renderIPVA(); renderMetas(); renderHistorico(); renderTx(); recalc(); simular(100);
+      setTimeout(() => initAllSwipes(), 80);
+      markClean('file'); toast('🗑️ Dados zerados.', 'ty');
+    }
+
+    // Modal click outside
+    $('txModal').addEventListener('click', e => { if (e.target === $('txModal')) closeModal(); });
+
+    // TOAST
+    let _tt = null;
+    function toast(msg, cls = 'tg') {
+      const el = $('toast'); if (!el) return;
+      el.textContent = msg; el.className = `toast ${cls} show`;
+      clearTimeout(_tt); _tt = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+  </script>
+</body>
+
+</html>
